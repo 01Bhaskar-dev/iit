@@ -7,8 +7,18 @@
   <meta name="description" content="Starbound Courier: lightning‑fast, post‑quantum secure delivery for files and ideas — launching soon.">
   <link rel="stylesheet" href="styles.css">
 </head>
-  <body>
-    <main id="content">
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="#content" class="brand">Starbound</a>
+      <ul class="nav-links">
+        <li><a href="#systems">Systems</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#partners">Partners</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
     <section class="hero" aria-label="Starbound Courier landing">
       <div class="orb" aria-hidden="true"></div>
       <h1 class="hero-title" data-text="Starbound Courier">Starbound Courier</h1>
@@ -63,6 +73,36 @@
 
       <a class="cta" href="mailto:hello@starbound.courier?subject=Join%20the%20Launch">Get early access</a>
     </section>
-    </main>
-  </body>
+    <section id="systems" class="section" data-animate aria-label="Systems">
+      <h2>WarpSync Systems</h2>
+      <p>Edge relays aligned across continents and low‑orbit, choreographed for minimum latency.</p>
+      <div class="cards">
+        <div class="card"><h3>Relay Mesh</h3><p>Self‑healing routes adapt in milliseconds.</p><a href="#" class="btn">Learn more</a></div>
+        <div class="card"><h3>Predictive Flow</h3><p>Traffic modeled ahead of time zones.</p><a href="#" class="btn">Learn more</a></div>
+        <div class="card"><h3>Temporal Cache</h3><p>Content pre‑positioned where you will be.</p><a href="#" class="btn">Learn more</a></div>
+      </div>
+    </section>
+    <section id="security" class="section" data-animate aria-label="Security">
+      <h2>PQ‑Shield Security</h2>
+      <p>Post‑quantum primitives, audited and battle‑tested. Privacy that endures.</p>
+      <ul class="list">
+        <li>Hybrid Kyber + classical suites</li>
+        <li>Mutual attestation for endpoints</li>
+        <li>Hardware entropy across the mesh</li>
+      </ul>
+    </section>
+    <section id="partners" class="section" data-animate aria-label="Partners">
+      <h2>Partners & Missions</h2>
+      <p>From research labs to creative studios, we deliver the impossible daily.</p>
+      <div class="logos">
+        <span>OrbitWorks</span>
+        <span>Neural Forge</span>
+        <span>Atlas Media</span>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
 </html>

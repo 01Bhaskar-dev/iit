@@ -16,7 +16,31 @@ body {
               linear-gradient(180deg, var(--bg-start), var(--bg-end));
 }
 
-main { display: grid; place-items: center; min-height: 100vh; }
+main { display: grid; place-items: center; min-height: 100vh; padding-top: 72px; }
+
+.site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; }
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  backdrop-filter: saturate(120%) blur(10px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.brand {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  background: linear-gradient(90deg, #9ffcff, #ff80b5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nav-links { list-style: none; display: flex; gap: 1rem; margin: 0; padding: 0; }
+.nav-links a { color: var(--text); text-decoration: none; opacity: 0.85; }
+.nav-links a:hover { opacity: 1; }
 
 .hero {
   max-width: 1000px;
@@ -161,6 +185,23 @@ main { display: grid; place-items: center; min-height: 100vh; }
 
 .cta:focus-visible { outline: 3px solid #9ffcff; outline-offset: 4px; }
 
+.section {
+  width: 100%;
+  max-width: 1000px;
+  padding: clamp(2rem, 4vw, 4rem);
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.cards { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.card { padding: 1rem; border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.1); }
+.card h3 { margin: 0 0 0.5rem 0; }
+.btn { display: inline-block; margin-top: 0.5rem; padding: 0.7rem 1rem; border-radius: 12px; font-weight: 700; text-decoration: none; color: #121420; background: linear-gradient(90deg, #ffc55b, #b48cff); box-shadow: 0 6px 18px rgba(180, 140, 255, 0.25); }
+
+.list { list-style: disc; margin: 0 0 0 1.25rem; padding: 0; display: grid; gap: 0.5rem; text-align: left; }
+.logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; opacity: 0.8; }
+.logos span { padding: 0.5rem 0.75rem; border-radius: 12px; background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.1); }
+
 @keyframes gradientShift {
   0% { background-position: 0% 50%; }
   100% { background-position: 100% 50%; }
@@ -182,12 +223,14 @@ main { display: grid; place-items: center; min-height: 100vh; }
 @media (min-width: 700px) {
   .features { grid-template-columns: repeat(3, 1fr); }
   .metrics { grid-template-columns: repeat(3, 1fr); }
+  .cards { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-title { animation: none; }
   .hero-title::before,
   .hero-title::after { animation: none; }
+  .section { opacity: 1; transform: none; }
 }
 
 .orb {
